@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.rental.controller.AdminDashboardController"
+            style="-fx-background-color: #0D1117;"
+            prefWidth="1280" prefHeight="800">
+
+    <!-- ═══ LEFT SIDEBAR ═══════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0">
+            <VBox spacing="4" style="-fx-padding: 24 16 20 16;">
+                <Label text="🚗 DriveEase" styleClass="sidebar-title"/>
+                <Label text="Admin Panel" style="-fx-text-fill:#F0A500; -fx-font-size:10px;"/>
+                <Label fx:id="lblAdminName" text="" styleClass="text-muted" style="-fx-font-size:11px;"/>
+            </VBox>
+            <Separator style="-fx-opacity:0.3;"/>
+            <VBox spacing="2" style="-fx-padding: 12 0;">
+                <Button fx:id="btnNavOverview"  text="📊  Overview"         styleClass="sidebar-nav-btn,active"  onAction="#showOverview"  maxWidth="Infinity"/>
+                <Button fx:id="btnNavVehicles"  text="🚗  Vehicles"         styleClass="sidebar-nav-btn"          onAction="#showVehicles"  maxWidth="Infinity"/>
+                <Button fx:id="btnNavBookings"  text="📋  Bookings"         styleClass="sidebar-nav-btn"          onAction="#showBookings"  maxWidth="Infinity"/>
+                <Button fx:id="btnNavPayments"  text="💰  Payments"         styleClass="sidebar-nav-btn"          onAction="#showPayments"  maxWidth="Infinity"/>
+                <Button fx:id="btnNavPenalties" text="❗  Penalties"         styleClass="sidebar-nav-btn"          onAction="#showPenalties" maxWidth="Infinity"/>
+                <Button fx:id="btnNavReviews"   text="⭐  Reviews"          styleClass="sidebar-nav-btn"          onAction="#showReviews"   maxWidth="Infinity"/>
+                <Button fx:id="btnNavCustomers" text="👥  Customers"        styleClass="sidebar-nav-btn"          onAction="#showCustomers" maxWidth="Infinity"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator style="-fx-opacity:0.3;"/>
+            <Button text="🚪  Sign Out" styleClass="sidebar-nav-btn" onAction="#handleLogout"
+                    maxWidth="Infinity" style="-fx-text-fill:#D62B2B;"/>
+        </VBox>
+    </left>
+
+    <!-- ═══ MAIN ═══════════════════════════════════════ -->
+    <center>
+        <VBox>
+            <!-- Topbar -->
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <Label fx:id="lblPageTitle" text="Overview" styleClass="topbar-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTopUser" styleClass="topbar-user"/>
+                <Button text="🔄 Refresh" styleClass="btn-secondary" onAction="#handleRefresh"
+                        style="-fx-padding:6 14;"/>
+            </HBox>
+
+            <!-- Page stacker -->
+            <StackPane VBox.vgrow="ALWAYS">
+
+                <!-- ══ OVERVIEW PAGE ═══════════════════════════════ -->
+                <ScrollPane fx:id="pageOverview" fitToWidth="true" hbarPolicy="NEVER">
+                    <VBox spacing="20" style="-fx-padding: 24;">
+
+                        <!-- Stat cards row -->
+                        <HBox spacing="16">
+                            <VBox styleClass="stat-card,stat-card-blue" spacing="8" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <Label text="📋" styleClass="stat-icon-blue"/>
+                                    <Label text="Total Bookings" styleClass="stat-label"/>
+                                </HBox>
+                                <Label fx:id="statTotalBookings" text="0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-amber" spacing="8" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <Label text="💰" styleClass="stat-icon-amber"/>
+                                    <Label text="Total Revenue" styleClass="stat-label"/>
+                                </HBox>
+                                <Label fx:id="statRevenue" text="NPR 0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-green" spacing="8" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <Label text="🚗" styleClass="stat-icon-green"/>
+                                    <Label text="Available Vehicles" styleClass="stat-label"/>
+                                </HBox>
+                                <Label fx:id="statAvailVehicles" text="0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-red" spacing="8" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <Label text="⚠️" styleClass="stat-icon-red"/>
+                                    <Label text="Overdue" styleClass="stat-label"/>
+                                </HBox>
+                                <Label fx:id="statOverdue" text="0" styleClass="stat-value"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Second stat row -->
+                        <HBox spacing="16">
+                            <VBox styleClass="stat-card,stat-card-green" spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Daily Revenue" styleClass="stat-label"/>
+                                <Label fx:id="statDaily" text="NPR 0" styleClass="stat-value" style="-fx-font-size:20px;"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-blue" spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Monthly Revenue" styleClass="stat-label"/>
+                                <Label fx:id="statMonthly" text="NPR 0" styleClass="stat-value" style="-fx-font-size:20px;"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-amber" spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Yearly Revenue" styleClass="stat-label"/>
+                                <Label fx:id="statYearly" text="NPR 0" styleClass="stat-value" style="-fx-font-size:20px;"/>
+                            </VBox>
+                            <VBox styleClass="stat-card,stat-card-red" spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Pending Bookings" styleClass="stat-label"/>
+                                <Label fx:id="statPending" text="0" styleClass="stat-value" style="-fx-font-size:20px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Recent bookings -->
+                        <VBox styleClass="card" spacing="12">
+                            <Label text="Recent Bookings" styleClass="h2"/>
+                            <TableView fx:id="tblRecentBookings" prefHeight="300" styleClass="table-view">
+                                <columns>
+                                    <TableColumn fx:id="colRB_Id"       text="#"          prefWidth="55"/>
+                                    <TableColumn fx:id="colRB_Customer" text="Customer"   prefWidth="150"/>
+                                    <TableColumn fx:id="colRB_Vehicle"  text="Vehicle"    prefWidth="200"/>
+                                    <TableColumn fx:id="colRB_Dates"    text="Period"     prefWidth="180"/>
+                                    <TableColumn fx:id="colRB_Cost"     text="Cost"       prefWidth="110"/>
+                                    <TableColumn fx:id="colRB_Status"   text="Status"     prefWidth="110"/>
+                                    <TableColumn fx:id="colRB_Actions"  text="Actions"    prefWidth="200"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- ══ VEHICLES PAGE ════════════════════════════════ -->
+                <VBox fx:id="pageVehicles" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Vehicle Management" styleClass="h2"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="txtVSearch" promptText="🔍 Search…" styleClass="search-field"
+                                   onKeyReleased="#handleVehicleSearch"/>
+                        <ComboBox fx:id="cmbVStatus" promptText="Status" styleClass="combo-box" onAction="#handleVehicleSearch"/>
+                        <Button text="+ Add Vehicle" styleClass="btn-primary" onAction="#handleAddVehicle"/>
+                    </HBox>
+                    <TableView fx:id="tblVehicles" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colV_Id"       text="#"          prefWidth="55"/>
+                            <TableColumn fx:id="colV_Name"     text="Vehicle"    prefWidth="200"/>
+                            <TableColumn fx:id="colV_Plate"    text="Plate"      prefWidth="120"/>
+                            <TableColumn fx:id="colV_Type"     text="Type"       prefWidth="90"/>
+                            <TableColumn fx:id="colV_Fuel"     text="Fuel"       prefWidth="80"/>
+                            <TableColumn fx:id="colV_Rate"     text="Rate/Day"   prefWidth="90"/>
+                            <TableColumn fx:id="colV_Penalty"  text="Penalty/Day" prefWidth="90"/>
+                            <TableColumn fx:id="colV_Status"   text="Status"     prefWidth="110"/>
+                            <TableColumn fx:id="colV_Actions"  text="Actions"    prefWidth="220"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ══ BOOKINGS PAGE ════════════════════════════════ -->
+                <VBox fx:id="pageBookings" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Booking Management" styleClass="h2"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="cmbBStatus" promptText="Filter Status" styleClass="combo-box" onAction="#handleBookingFilter"/>
+                    </HBox>
+                    <TableView fx:id="tblBookings" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colB_Id"       text="#"          prefWidth="55"/>
+                            <TableColumn fx:id="colB_Customer" text="Customer"   prefWidth="150"/>
+                            <TableColumn fx:id="colB_Vehicle"  text="Vehicle"    prefWidth="200"/>
+                            <TableColumn fx:id="colB_Start"    text="Start"      prefWidth="100"/>
+                            <TableColumn fx:id="colB_End"      text="End"        prefWidth="100"/>
+                            <TableColumn fx:id="colB_Days"     text="Days"       prefWidth="60"/>
+                            <TableColumn fx:id="colB_Cost"     text="Cost"       prefWidth="100"/>
+                            <TableColumn fx:id="colB_Status"   text="Status"     prefWidth="110"/>
+                            <TableColumn fx:id="colB_Actions"  text="Actions"    prefWidth="280"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ══ PAYMENTS PAGE ════════════════════════════════ -->
+                <VBox fx:id="pagePayments" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Payment Tracking" styleClass="h2"/>
+                    </HBox>
+                    <TableView fx:id="tblPayments" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colPay_Id"      text="#"          prefWidth="55"/>
+                            <TableColumn fx:id="colPay_Booking" text="Booking #"  prefWidth="90"/>
+                            <TableColumn fx:id="colPay_Amount"  text="Amount"     prefWidth="120"/>
+                            <TableColumn fx:id="colPay_Method"  text="Method"     prefWidth="100"/>
+                            <TableColumn fx:id="colPay_Status"  text="Status"     prefWidth="110"/>
+                            <TableColumn fx:id="colPay_Txn"     text="Txn ID"     prefWidth="160"/>
+                            <TableColumn fx:id="colPay_Date"    text="Date"       prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ══ PENALTIES PAGE ══════════════════════════════ -->
+                <VBox fx:id="pagePenalties" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Penalty Management" styleClass="h2"/>
+                    </HBox>
+                    <TableView fx:id="tblAdminPenalties" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colAP_Id"       text="#"            prefWidth="55"/>
+                            <TableColumn fx:id="colAP_Customer" text="Customer"     prefWidth="150"/>
+                            <TableColumn fx:id="colAP_Vehicle"  text="Vehicle"      prefWidth="180"/>
+                            <TableColumn fx:id="colAP_Booking"  text="Booking #"    prefWidth="90"/>
+                            <TableColumn fx:id="colAP_Days"     text="Overdue Days" prefWidth="110"/>
+                            <TableColumn fx:id="colAP_Amount"   text="Amount"       prefWidth="110"/>
+                            <TableColumn fx:id="colAP_Status"   text="Status"       prefWidth="100"/>
+                            <TableColumn fx:id="colAP_Actions"  text="Actions"      prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ══ REVIEWS PAGE ════════════════════════════════ -->
+                <VBox fx:id="pageReviews" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="All Reviews" styleClass="h2"/>
+                    </HBox>
+                    <TableView fx:id="tblAdminReviews" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colAR_Customer" text="Customer"  prefWidth="160"/>
+                            <TableColumn fx:id="colAR_Vehicle"  text="Vehicle"   prefWidth="200"/>
+                            <TableColumn fx:id="colAR_Rating"   text="Rating"    prefWidth="120"/>
+                            <TableColumn fx:id="colAR_Comment"  text="Comment"   prefWidth="350"/>
+                            <TableColumn fx:id="colAR_Date"     text="Date"      prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ══ CUSTOMERS PAGE ══════════════════════════════ -->
+                <VBox fx:id="pageCustomers" visible="false">
+                    <HBox style="-fx-padding:16 20;" spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Customer Management" styleClass="h2"/>
+                    </HBox>
+                    <TableView fx:id="tblCustomers" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="colC_Id"       text="#"          prefWidth="55"/>
+                            <TableColumn fx:id="colC_Name"     text="Full Name"  prefWidth="180"/>
+                            <TableColumn fx:id="colC_Username" text="Username"   prefWidth="130"/>
+                            <TableColumn fx:id="colC_Email"    text="Email"      prefWidth="200"/>
+                            <TableColumn fx:id="colC_Phone"    text="Phone"      prefWidth="120"/>
+                            <TableColumn fx:id="colC_Joined"   text="Joined"     prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

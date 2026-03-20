@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.rental.controller.SubmitReviewDialogController"
+      style="-fx-background-color: #0D1117;" spacing="0">
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:20 24; -fx-border-color:#30363D; -fx-border-width:0 0 1 0;"
+          alignment="CENTER_LEFT" spacing="12">
+        <Label text="Rate Your Experience" style="-fx-text-fill:#E6EDF3; -fx-font-size:17px; -fx-font-weight:bold;"/>
+    </HBox>
+
+    <VBox spacing="18" style="-fx-padding:28;" VBox.vgrow="ALWAYS">
+        <Label fx:id="lblError" visible="false"
+               style="-fx-text-fill:#D62B2B; -fx-background-color:#D62B2B22; -fx-background-radius:6; -fx-padding:8 12;"/>
+        <Label fx:id="lblBookingInfo" text="" style="-fx-text-fill:#8B949E; -fx-font-size:12px;"/>
+
+        <!-- Star rating row -->
+        <VBox spacing="8">
+            <Label text="YOUR RATING" style="-fx-text-fill:#8B949E; -fx-font-size:11px; -fx-font-weight:bold;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="btn1" text="★" styleClass="btn-secondary" onAction="#setRating1" style="-fx-font-size:22px; -fx-padding:6 12;"/>
+                <Button fx:id="btn2" text="★" styleClass="btn-secondary" onAction="#setRating2" style="-fx-font-size:22px; -fx-padding:6 12;"/>
+                <Button fx:id="btn3" text="★" styleClass="btn-secondary" onAction="#setRating3" style="-fx-font-size:22px; -fx-padding:6 12;"/>
+                <Button fx:id="btn4" text="★" styleClass="btn-secondary" onAction="#setRating4" style="-fx-font-size:22px; -fx-padding:6 12;"/>
+                <Button fx:id="btn5" text="★" styleClass="btn-secondary" onAction="#setRating5" style="-fx-font-size:22px; -fx-padding:6 12;"/>
+                <Label fx:id="lblRatingDesc" text="Select a rating" style="-fx-text-fill:#8B949E; -fx-font-size:13px;"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="COMMENT (optional)" style="-fx-text-fill:#8B949E; -fx-font-size:11px; -fx-font-weight:bold;"/>
+            <TextArea fx:id="txtComment" promptText="Tell others about your experience…"
+                      styleClass="text-area" prefRowCount="4" wrapText="true"/>
+        </VBox>
+    </VBox>
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:16 24; -fx-border-color:#30363D; -fx-border-width:1 0 0 0;"
+          alignment="CENTER_RIGHT" spacing="12">
+        <Button text="Cancel" styleClass="btn-secondary" onAction="#handleCancel"/>
+        <Button text="Submit Review" styleClass="btn-primary" onAction="#handleSubmit"/>
+    </HBox>
+</VBox>

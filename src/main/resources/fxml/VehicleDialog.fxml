@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.rental.controller.VehicleDialogController"
+      style="-fx-background-color: #0D1117;" spacing="0">
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:20 24; -fx-border-color:#30363D; -fx-border-width:0 0 1 0;"
+          alignment="CENTER_LEFT" spacing="12">
+        <Label text="🚗" style="-fx-font-size:22px;"/>
+        <Label fx:id="lblTitle" text="Add Vehicle" style="-fx-text-fill:#E6EDF3; -fx-font-size:17px; -fx-font-weight:bold;"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+        <VBox spacing="16" style="-fx-padding: 24;">
+
+            <Label fx:id="lblError" visible="false"
+                   style="-fx-text-fill:#D62B2B; -fx-background-color:#D62B2B22; -fx-background-radius:6; -fx-padding:8 12;"/>
+
+            <!-- Row 1: Make / Model -->
+            <HBox spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="MAKE *" styleClass="field-label"/>
+                    <TextField fx:id="txtMake" promptText="e.g. Toyota" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="MODEL *" styleClass="field-label"/>
+                    <TextField fx:id="txtModel" promptText="e.g. Camry" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Row 2: Year / Color -->
+            <HBox spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="YEAR *" styleClass="field-label"/>
+                    <TextField fx:id="txtYear" promptText="e.g. 2023" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="COLOR" styleClass="field-label"/>
+                    <TextField fx:id="txtColor" promptText="e.g. Silver" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Row 3: License / Brand -->
+            <HBox spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="LICENSE PLATE *" styleClass="field-label"/>
+                    <TextField fx:id="txtPlate" promptText="e.g. BA-01-CHA-1234" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="BRAND" styleClass="field-label"/>
+                    <TextField fx:id="txtBrand" promptText="e.g. Toyota" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Row 4: Type / Fuel -->
+            <HBox spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="VEHICLE TYPE *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbType" styleClass="combo-box" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="FUEL TYPE" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbFuel" styleClass="combo-box" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Row 5: Daily Rate / Penalty / Seats -->
+            <HBox spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="DAILY RATE (NPR) *" styleClass="field-label"/>
+                    <TextField fx:id="txtRate" promptText="e.g. 3500" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="PENALTY/DAY (NPR) *" styleClass="field-label"/>
+                    <TextField fx:id="txtPenalty" promptText="e.g. 500" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="SEATS" styleClass="field-label"/>
+                    <TextField fx:id="txtSeats" promptText="5" styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Status (edit only) -->
+            <VBox spacing="5">
+                <Label text="STATUS" styleClass="field-label"/>
+                <ComboBox fx:id="cmbStatus" styleClass="combo-box" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Description -->
+
+        </VBox>
+    </ScrollPane>
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:16 24; -fx-border-color:#30363D; -fx-border-width:1 0 0 0;"
+          alignment="CENTER_RIGHT" spacing="12">
+        <Button text="Cancel" styleClass="btn-secondary" onAction="#handleCancel"/>
+        <Button fx:id="btnSave" text="Save Vehicle" styleClass="btn-primary" onAction="#handleSave"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.rental.controller.LoginController"
+           style="-fx-background-color: #0D1117;">
+
+    <!-- Decorative background circles -->
+    <Pane mouseTransparent="true">
+        <Label style="-fx-font-size:300px; -fx-text-fill: rgba(240,165,0,0.03);" text="●"
+               layoutX="-60" layoutY="-80"/>
+        <Label style="-fx-font-size:200px; -fx-text-fill: rgba(31,111,235,0.04);" text="●"
+               layoutX="620" layoutY="300"/>
+    </Pane>
+
+    <VBox alignment="CENTER" spacing="0">
+        <!-- Header branding -->
+        <HBox alignment="CENTER" style="-fx-padding: 0 0 32 0;">
+            <VBox alignment="CENTER" spacing="4">
+                <Label text="🚗 DriveEase" style="-fx-text-fill: #F0A500; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                <Label text="Vehicle Rental Management System"
+                       style="-fx-text-fill: #8B949E; -fx-font-size: 13px;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Login card -->
+        <VBox styleClass="login-panel" spacing="20" maxWidth="420">
+            <Label text="Welcome back" styleClass="login-title"/>
+            <Label text="Sign in to your account to continue"
+                   styleClass="login-subtitle"/>
+            <Separator style="-fx-opacity:0.3;"/>
+
+            <!-- Error label -->
+            <Label fx:id="lblError" visible="false" wrapText="true" maxWidth="360"
+                   style="-fx-text-fill: #D62B2B; -fx-background-color: #D62B2B22;
+                          -fx-background-radius:6; -fx-padding: 8 12; -fx-font-size:12px;"/>
+
+            <!-- Username -->
+            <VBox spacing="6">
+                <Label text="USERNAME" styleClass="field-label"/>
+                <TextField fx:id="txtUsername" promptText="Enter your username"
+                           styleClass="text-field"/>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="6">
+                <Label text="PASSWORD" styleClass="field-label"/>
+                <PasswordField fx:id="txtPassword" promptText="Enter your password"
+                               styleClass="password-field"/>
+            </VBox>
+
+            <!-- Sign in button -->
+            <Button fx:id="btnLogin" text="Sign In →" styleClass="btn-primary"
+                    onAction="#handleLogin" maxWidth="Infinity"
+                    style="-fx-font-size: 14px; -fx-padding: 12 0;"/>
+
+            <Separator style="-fx-opacity:0.3;"/>
+
+            <!-- Register link -->
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Don't have an account?" styleClass="text-muted"/>
+                <Hyperlink fx:id="lnkRegister" text="Create one →"
+                           onAction="#handleRegister"
+                           style="-fx-text-fill: #F0A500; -fx-border-color: transparent;
+                                  -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</StackPane>

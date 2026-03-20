@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.rental.controller.PaymentDialogController"
+      style="-fx-background-color: #0D1117;" spacing="0">
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:20 24; -fx-border-color:#30363D; -fx-border-width:0 0 1 0;"
+          alignment="CENTER_LEFT" spacing="12">
+        <Label text="Payment" style="-fx-text-fill:#E6EDF3; -fx-font-size:18px; -fx-font-weight:bold;"/>
+    </HBox>
+
+    <VBox spacing="20" style="-fx-padding: 30;" VBox.vgrow="ALWAYS">
+        
+        <Label fx:id="lblError" visible="false" managed="false"
+               styleClass="alert-bar-danger"/>
+
+        <VBox styleClass="card" spacing="16">
+            <Label text="Payment Details" styleClass="h3"/>
+            
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Total Amount:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblTotalAmount" text="NPR 0.00" style="-fx-text-fill:#F0A500; -fx-font-size:18px; -fx-font-weight:bold;" 
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Method:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblMethod" text="-" style="-fx-text-fill:#E6EDF3; -fx-font-weight:bold;" 
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="ENTER AMOUNT TO PAY" styleClass="field-label"/>
+            <TextField fx:id="txtAmount" promptText="Enter amount (e.g. 5000)" styleClass="text-field"/>
+            <Label text="Please enter the exact total amount to proceed." style="-fx-text-fill:#8B949E; -fx-font-size:11px;"/>
+        </VBox>
+
+    </VBox>
+
+    <HBox style="-fx-background-color:#161B22; -fx-padding:16 24; -fx-border-color:#30363D; -fx-border-width:1 0 0 0;"
+          alignment="CENTER_RIGHT" spacing="12">
+        <Button text="Cancel" styleClass="btn-secondary" onAction="#handleCancel"/>
+        <Button text="Confirm Payment" styleClass="btn-success" onAction="#handleConfirm"/>
+    </HBox>
+
+</VBox>
